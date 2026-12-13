@@ -51,6 +51,7 @@ if [ -n "$SUB" ] && [ $# -gt 0 ]; then
 fi
 HARNESS="${MEMORY_HARNESS:-claude}"
 OUTL="${OUTL_BIN:-/opt/homebrew/bin/outl}"
+export OUTL_BIN="$OUTL"
 MODELS_FILE="${MEMORY_MODELS_FILE:-${MEMORY_WS:-$HOME/.llm-harness-memory}/.memory-models}"
 
 # Hooks can run with a minimal PATH; fall back to the usual install locations.

@@ -19,6 +19,7 @@
 # See ~/.llm-harness-memory/AGENTS.md for the protocol this supports.
 
 OUTL="${OUTL_BIN:-/opt/homebrew/bin/outl}"
+export OUTL_BIN="$OUTL"   # children (memory-index/-consolidate/-dump) find the installer-patched path even with a minimal PATH
 MEMIDX="${MEMORY_INDEX_BIN:-$HOME/.local/bin/memory-index}"
 CONS="${MEMORY_CONSOLIDATE_BIN:-$HOME/.local/bin/memory-consolidate}"
 DUMP="${MEMORY_DUMP_BIN:-$HOME/.local/bin/memory-dump}"

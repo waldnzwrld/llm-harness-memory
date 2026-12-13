@@ -221,9 +221,13 @@ PY
 cp "$SRC/AGENTS.md" "$MEM_DIR/AGENTS.md"
 echo "✔ AGENTS.md      -> $MEM_DIR/AGENTS.md"
 
-# ---- 2. binaries (patch the outl path for this machine's Homebrew) ----------
-if command -v brew >/dev/null 2>&1; then
+# ---- 2. binaries (patch the outl path for this machine) ---------------------
+if command -v outl >/dev/null 2>&1; then
+  OUTL_PATH="$(command -v outl)"
+elif command -v brew >/dev/null 2>&1; then
   OUTL_PATH="$(brew --prefix)/bin/outl"
+elif [ "$(uname -s)" = Linux ]; then
+  OUTL_PATH="$HOME/.cargo/bin/outl"    # `cargo install` default; not on PATH yet
 else
   OUTL_PATH="/opt/homebrew/bin/outl"   # Apple-Silicon default; Intel is /usr/local/bin/outl
 fi
