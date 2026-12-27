@@ -38,7 +38,7 @@ page index "Memory index" \
   '[{"text":"type:: moc"},{"text":"## Projects"},{"text":"[[proj-alpha]] — alpha"},{"text":"[[proj-beta]] — beta"},{"text":"[[misc]] — misc"}]' 40
 
 page proj-alpha "Project Alpha" \
-  '[{"text":"type:: moc"},{"text":"parent:: [[index]]"},{"text":"## Children"},{"text":"[[alpha-notes]] — working notes"},{"text":"[[alpha-decisions]] — decisions"},{"text":"[[alpha-stale]] — a note that will age out"}]' 30
+  '[{"text":"type:: moc"},{"text":"parent:: [[index]]"},{"text":"## Children"},{"text":"[[alpha-notes]] — working notes"},{"text":"[[alpha-decisions]] — decisions"},{"text":"[[alpha-stale]] — a note that will age out"},{"text":"[[alpha-stale]] — superseded by [[alpha-decisions]]"}]' 30
 
 page proj-beta "Project Beta" \
   '[{"text":"type:: moc"},{"text":"parent:: [[index]]"},{"text":"## Children"},{"text":"[[beta-notes]] — beta notes"}]' 30

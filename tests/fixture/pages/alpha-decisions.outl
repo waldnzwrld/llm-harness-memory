@@ -2,46 +2,46 @@
   "version": 2,
   "page_id": "53KKR7XN18GHDT7X0V2MADN8JF",
   "last_synced_hash": "sha256:c792cc08eb9837fdf156d6ce31decac17bd914511ec707005b8343ef6244454b",
-  "last_synced_at": "2026-12-27T15:57:37.383248992+01:00",
+  "last_synced_at": "2026-12-27T16:28:59.744489246+01:00",
   "blocks": [
     {
-      "id": "01MAW03MHZJSTSCRG8EVGTZX06",
+      "id": "01MAW1X3AT3JCFT9P3BW6BRCZN",
       "line": 1,
       "indent": 0,
       "content_hash": "sha256:260520b0dcf3f658c8a30a9ccb5cc30b5f21fa9843d873bc6b3167fbcd3973e9",
-      "ref_handle": "blk-gtzx06",
+      "ref_handle": "blk-6brczn",
       "text": "type:: knowledge"
     },
     {
-      "id": "01MAW03MHZ8WAZAED03SBS0JPJ",
+      "id": "01MAW1X3ATCGEJZ05Q17EW4EQQ",
       "line": 2,
       "indent": 0,
       "content_hash": "sha256:147e7e87bf4885f7bf02f8c7ae83566545ddae1e820c5e7b140003c6c3b30a74",
-      "ref_handle": "blk-bs0jpj",
+      "ref_handle": "blk-ew4eqq",
       "text": "parent:: [[proj-alpha]]"
     },
     {
-      "id": "01MAW03MHZKY28CXBFM2TFJ5Z6",
+      "id": "01MAW1X3ATQXYWCNPPF04WAEFJ",
       "line": 3,
       "indent": 0,
       "content_hash": "sha256:a69ccdf682630a3a88d62385b6c2895d5410b7f36ee52d046c9e8403a33b8eaa",
-      "ref_handle": "blk-tfj5z6",
+      "ref_handle": "blk-4waefj",
       "text": "## Decisions"
     },
     {
-      "id": "01MAW03MHZ7AT9CDTG9K1344V2",
+      "id": "01MAW1X3ATF7033ETT4S60NMBD",
       "line": 4,
       "indent": 0,
       "content_hash": "sha256:4f42db76b341edab33e896b0432a0ba49291b598f8af8e99ee31ad11deae29c3",
-      "ref_handle": "blk-1344v2",
+      "ref_handle": "blk-60nmbd",
       "text": "decided to use approach X because Y"
     },
     {
-      "id": "01MAW03MHZCXVE6988KYMAB01Z",
+      "id": "01MAW1X3ATEMQ9JDQ6D7XKWATJ",
       "line": 5,
       "indent": 0,
       "content_hash": "sha256:512f05e423abb7a41fd3a58d268224c9842497aa1fc68ab3a1ace118dbc3f36b",
-      "ref_handle": "blk-mab01z",
+      "ref_handle": "blk-xkwatj",
       "text": "rejected approach Z"
     }
   ],

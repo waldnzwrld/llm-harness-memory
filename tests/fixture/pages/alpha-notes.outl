@@ -2,70 +2,70 @@
   "version": 2,
   "page_id": "6ED6WXSPP4G5CPT440EA6Q4A8P",
   "last_synced_hash": "sha256:01de40df0225f75d0f49b17fc852c7e6cfaf99874f9cf53c0cf4ad999f688932",
-  "last_synced_at": "2026-12-27T15:57:36.759088569+01:00",
+  "last_synced_at": "2026-12-27T16:28:59.733378079+01:00",
   "blocks": [
     {
-      "id": "01MAW03KNG7M6K4A710J0AQF20",
+      "id": "01MAW1X3AEVX25C6M4PRJ3V5PD",
       "line": 1,
       "indent": 0,
       "content_hash": "sha256:260520b0dcf3f658c8a30a9ccb5cc30b5f21fa9843d873bc6b3167fbcd3973e9",
-      "ref_handle": "blk-0aqf20",
+      "ref_handle": "blk-j3v5pd",
       "text": "type:: knowledge"
     },
     {
-      "id": "01MAW03KNGS7MQ7QDHFQA1VN91",
+      "id": "01MAW1X3AE65HP1C9M01PSVXKT",
       "line": 2,
       "indent": 0,
       "content_hash": "sha256:147e7e87bf4885f7bf02f8c7ae83566545ddae1e820c5e7b140003c6c3b30a74",
-      "ref_handle": "blk-a1vn91",
+      "ref_handle": "blk-psvxkt",
       "text": "parent:: [[proj-alpha]]"
     },
     {
-      "id": "01MAW03KNG29Z0SQC19GKY33HE",
+      "id": "01MAW1X3AEV6XKFFD4PBW810EN",
       "line": 3,
       "indent": 0,
       "content_hash": "sha256:63e13e87b378d1e85f838ead267db9020c1457b1118a37e0af9fb5f976144f4b",
-      "ref_handle": "blk-ky33he",
+      "ref_handle": "blk-w810en",
       "text": "## Notes"
     },
     {
-      "id": "01MAW03KNGM9T6MNWZSGR0WN78",
+      "id": "01MAW1X3AEST97V04E45R34N5J",
       "line": 4,
       "indent": 0,
       "content_hash": "sha256:50e5c4d4b59abe2617ed19c73a15aab2d642d1c30de8c246cec30aa4be60e578",
-      "ref_handle": "blk-r0wn78",
+      "ref_handle": "blk-r34n5j",
       "text": "first durable fact about alpha"
     },
     {
-      "id": "01MAW03KNGBC9E8V0W15GYN61X",
+      "id": "01MAW1X3AEHDXHQRNRDANVWMSC",
       "line": 5,
       "indent": 0,
       "content_hash": "sha256:8ef48605e3a9f26ca2e913c89661b5f0e5289c0cdde16b931842444a42047d2f",
-      "ref_handle": "blk-gyn61x",
+      "ref_handle": "blk-nvwmsc",
       "text": "second durable fact about alpha"
     },
     {
-      "id": "01MAW03KNGMRR5RMC4DCEV1XAM",
+      "id": "01MAW1X3AEGY754K4XMZ25C3RR",
       "line": 6,
       "indent": 0,
       "content_hash": "sha256:13b8d1375d92c62e98a2ffd61ff47c70c5ba3d54267c3e1228a19c3b08fb441c",
-      "ref_handle": "blk-ev1xam",
+      "ref_handle": "blk-25c3rr",
       "text": "a cross-reference to [[alpha-stale]] which may age out"
     },
     {
-      "id": "01MAW03KNGKB8QTRVAN6G0EC8P",
+      "id": "01MAW1X3AEYWYNHJXRE56NGZTC",
       "line": 7,
       "indent": 0,
       "content_hash": "sha256:cf199c33e67a5dea9fe1a21042476a7895a2003d2c9a7914533716bf3100ffb0",
-      "ref_handle": "blk-g0ec8p",
+      "ref_handle": "blk-6ngztc",
       "text": "related work lives in [[alpha-decisions]]"
     },
     {
-      "id": "01MAW03KNG0DZT1H4VX31857WM",
+      "id": "01MAW1X3AEPEQP71A67GYK9CG9",
       "line": 8,
       "indent": 0,
       "content_hash": "sha256:32872655f5d015d22759b0d52caaec88da676746290b81e2f8b0419f9f22e777",
-      "ref_handle": "blk-1857wm",
+      "ref_handle": "blk-yk9cg9",
       "text": "[[alpha-stale]] was the old approach, now dropped"
     }
   ],
