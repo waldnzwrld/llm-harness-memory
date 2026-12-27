@@ -2,38 +2,38 @@
   "version": 2,
   "page_id": "006VZE0Z7W602JPHA4JYWZ24EX",
   "last_synced_hash": "sha256:c47458127fcb8f65605db082fd543cd2cb8e0ca4c0a426ec011876876b70d3d0",
-  "last_synced_at": "2026-12-27T15:57:39.137106404+01:00",
+  "last_synced_at": "2026-12-27T16:28:59.783189539+01:00",
   "blocks": [
     {
-      "id": "01MAW03P7NJY1D2C39ZCFE8B49",
+      "id": "01MAW1X3BVBF0BTG19STPBFHQH",
       "line": 1,
       "indent": 0,
       "content_hash": "sha256:260520b0dcf3f658c8a30a9ccb5cc30b5f21fa9843d873bc6b3167fbcd3973e9",
-      "ref_handle": "blk-fe8b49",
+      "ref_handle": "blk-pbfhqh",
       "text": "type:: knowledge"
     },
     {
-      "id": "01MAW03P7N0S8BHX0W2SAPVRAS",
+      "id": "01MAW1X3BVGFNM0A1DB6NXEWTZ",
       "line": 2,
       "indent": 0,
       "content_hash": "sha256:1ad73fa61f4860826aabfe64fe91e1d238b3737115fbc23ce93634c86f32612a",
-      "ref_handle": "blk-apvras",
+      "ref_handle": "blk-nxewtz",
       "text": "parent:: [[misc]]"
     },
     {
-      "id": "01MAW03P7N01EXZ69R3V1SNHF5",
+      "id": "01MAW1X3BVZPNGERKPJH425NGD",
       "line": 3,
       "indent": 0,
       "content_hash": "sha256:8b37c1bdd99e55af460f2c25e757ec0a63dc160bca4a13851fee11cc49a221d0",
-      "ref_handle": "blk-1snhf5",
+      "ref_handle": "blk-425ngd",
       "text": "## Pinned"
     },
     {
-      "id": "01MAW03P7N8B6VDCD0ZA9Y605Q",
+      "id": "01MAW1X3BVT05AJ09C89NMFVHK",
       "line": 4,
       "indent": 0,
       "content_hash": "sha256:c4fae1d2b5db629e7f3acd32ce2b9525477d21e1db6ab60988e8726bae8a3d25",
-      "ref_handle": "blk-9y605q",
+      "ref_handle": "blk-nmfvhk",
       "text": "a pinned fact — pins are no longer exempt from decay"
     }
   ],

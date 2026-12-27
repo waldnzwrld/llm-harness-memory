@@ -2,46 +2,46 @@
   "version": 2,
   "page_id": "5W3V0G6NBYZ9RRRNVSZWZD9NVR",
   "last_synced_hash": "sha256:206bb08f6bae3c706bbfab56496e83be49e1a329e2e34c0de8e4d0cba4d10968",
-  "last_synced_at": "2026-12-27T15:57:33.988971220+01:00",
+  "last_synced_at": "2026-12-27T16:28:59.688022680+01:00",
   "blocks": [
     {
-      "id": "01MAW03H85M3C917VX63YP20HY",
+      "id": "01MAW1X3923FC3YK2C8B5A10GC",
       "line": 1,
       "indent": 0,
       "content_hash": "sha256:82dfc94e73d7f1f84d2e682611c05238b098241be3f0a88b65285aedbbad5cb7",
-      "ref_handle": "blk-yp20hy",
+      "ref_handle": "blk-5a10gc",
       "text": "type:: moc"
     },
     {
-      "id": "01MAW03H85QKSRM9C9N1B6Y9PQ",
+      "id": "01MAW1X392HV1WZ5HJD0M9JX6H",
       "line": 2,
       "indent": 0,
       "content_hash": "sha256:fcfd91ca588cb50b3e45d7f9304d0df1a3b6faf456dc17040e8df233556a2267",
-      "ref_handle": "blk-b6y9pq",
+      "ref_handle": "blk-m9jx6h",
       "text": "## Projects"
     },
     {
-      "id": "01MAW03H85B2SPEJDKAH6XJS2T",
+      "id": "01MAW1X3924BQM7672C0R7JMBE",
       "line": 3,
       "indent": 0,
       "content_hash": "sha256:1c4973276d12ca7b565f040ab06ba8ae0f04187edbb1d9060cd6cd83fb0486ca",
-      "ref_handle": "blk-6xjs2t",
+      "ref_handle": "blk-r7jmbe",
       "text": "[[proj-alpha]] — alpha"
     },
     {
-      "id": "01MAW03H85R89E28ZTVXW2C5FV",
+      "id": "01MAW1X392CAX4GNG74TVG8M36",
       "line": 4,
       "indent": 0,
       "content_hash": "sha256:677cd8ad6280a97650716f064732f87d63da69ac2ea43d1e814124095c134354",
-      "ref_handle": "blk-w2c5fv",
+      "ref_handle": "blk-vg8m36",
       "text": "[[proj-beta]] — beta"
     },
     {
-      "id": "01MAW03H855YWKVQZGNJZSXF2T",
+      "id": "01MAW1X3929E5SQ4S0FP67THTX",
       "line": 5,
       "indent": 0,
       "content_hash": "sha256:2d5b1ef7ae505419d5ffaf9555b17a29e6ab89f6ce7a0d87085506981c94b110",
-      "ref_handle": "blk-zsxf2t",
+      "ref_handle": "blk-67thtx",
       "text": "[[misc]] — misc"
     }
   ],

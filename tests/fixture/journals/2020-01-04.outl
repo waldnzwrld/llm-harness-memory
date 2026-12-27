@@ -2,38 +2,38 @@
   "version": 2,
   "page_id": "0DMKKV88RFHDAEY92CP3XVRQKS",
   "last_synced_hash": "sha256:a7590a62f0e248ad6404f6523398646257f0099be07519e4a316625303886619",
-  "last_synced_at": "2026-12-27T15:57:42.317079345+01:00",
+  "last_synced_at": "2026-12-27T16:28:59.919426693+01:00",
   "blocks": [
     {
-      "id": "01MAW03R9MEZJDFEHXX2Q9C9M1",
+      "id": "01MAW1X3EMXR51DEQS1756PD7P",
       "line": 1,
       "indent": 0,
       "content_hash": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "ref_handle": "blk-q9c9m1",
+      "ref_handle": "blk-56pd7p",
       "text": ""
     },
     {
-      "id": "01MAW03RA6GZA1YR7ECX6Q996J",
+      "id": "01MAW1X3EMN5VJVTQEXCWJGVMP",
       "line": 2,
       "indent": 0,
       "content_hash": "sha256:1d0d345c6517ba409eff6ab4ea585aaa43b6744d4913d728e2709c9bdaa6b96f",
-      "ref_handle": "blk-6q996j",
+      "ref_handle": "blk-wjgvmp",
       "text": "## Focus"
     },
     {
-      "id": "01MAW03RE97FWVCXE8HWNJFT8Y",
+      "id": "01MAW1X3ET27TP715HK9BNBTBY",
       "line": 3,
       "indent": 0,
       "content_hash": "sha256:438998a9625f572ae9a18e22e51ea8b0c8c164ea109b22ed96a2e694f921d9d8",
-      "ref_handle": "blk-njft8y",
+      "ref_handle": "blk-bnbtby",
       "text": "worked on alpha on 2020-01-04"
     },
     {
-      "id": "01MAW03SRF7R4ZDACGM1J1BSYA",
+      "id": "01MAW1X3GFTH9348TACPJBF5KP",
       "line": 4,
       "indent": 0,
       "content_hash": "sha256:7b74ab285e4a38ec08a26d812ed8ab874681c7f925b12a5d716daaecf9965618",
-      "ref_handle": "blk-j1bsya",
+      "ref_handle": "blk-jbf5kp",
       "text": "Decision: adopted the retry-with-backoff pattern for alpha's API client — a durable design decision that belongs in [[alpha-decisions]]."
     }
   ],

@@ -2,30 +2,30 @@
   "version": 2,
   "page_id": "2NE4ZHN2WSPR2TX7TZPH7ET79Y",
   "last_synced_hash": "sha256:e206322fbc7cae2eeca443821fe7788cc8c47131f2d9307059ac68893fe20b0b",
-  "last_synced_at": "2026-12-27T15:57:43.171019902+01:00",
+  "last_synced_at": "2026-12-27T16:28:59.954555034+01:00",
   "blocks": [
     {
-      "id": "01MAW03R0CTCB42XB1RH4J44Q7",
+      "id": "01MAW1X3E69D023ZJCV6J2RTAM",
       "line": 1,
       "indent": 0,
       "content_hash": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "ref_handle": "blk-4j44q7",
+      "ref_handle": "blk-j2rtam",
       "text": ""
     },
     {
-      "id": "01MAW03R0Z23S3XCPHFKQJ02EG",
+      "id": "01MAW1X3E6RA82GESFR15ASVKX",
       "line": 2,
       "indent": 0,
       "content_hash": "sha256:1d0d345c6517ba409eff6ab4ea585aaa43b6744d4913d728e2709c9bdaa6b96f",
-      "ref_handle": "blk-qj02eg",
+      "ref_handle": "blk-5asvkx",
       "text": "## Focus"
     },
     {
-      "id": "01MAW03R530GSWKYC2P38BSE0A",
+      "id": "01MAW1X3EEV9G0HWRTR42JZXSB",
       "line": 3,
       "indent": 0,
       "content_hash": "sha256:71250c61e61ade0afb2f78e9686cd57f89d07875749ed2dedea30c89afb36ada",
-      "ref_handle": "blk-8bse0a",
+      "ref_handle": "blk-2jzxsb",
       "text": "worked on alpha on 2020-01-03"
     }
   ],
