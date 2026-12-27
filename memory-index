@@ -1250,7 +1250,7 @@ def _scrub_ref_block(outl, ws, block, dead):
         new = _unlink_ref(new, d)               # prose form: link -> alias/slug text
         bare = _unlink_ref(bare, d, drop=True)  # pointer test: link removed entirely
     alt = "|".join(re.escape(d) for d in dead)
-    toc_pointer = re.match(r"^\s*\[\[(?:" + alt + r")(?:#[^\]|]*)?(?:\|[^\]]*)?\]\]\s*[—–]", text)
+    toc_pointer = "[[" not in bare and re.match(r"^\s*\[\[(?:" + alt + r")(?:#[^\]|]*)?(?:\|[^\]]*)?\]\]\s*[—–]", text)
     if not re.sub(r"[\W_]+", "", bare) or toc_pointer:   # bare pointer, or `[[x]] — hook` TOC entry
         _evict_block(outl, ws, block["id"])
     else:
