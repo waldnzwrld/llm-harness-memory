@@ -8,3 +8,4 @@ title:: Alpha notes
 - second durable fact about alpha
 - a cross-reference to [[alpha-stale]] which may age out
 - related work lives in [[alpha-decisions]]
+- [[alpha-stale]] was the old approach, now dropped

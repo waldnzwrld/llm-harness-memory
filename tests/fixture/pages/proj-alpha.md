@@ -7,3 +7,4 @@ title:: Project Alpha
 - [[alpha-notes]] — working notes
 - [[alpha-decisions]] — decisions
 - [[alpha-stale]] — a note that will age out
+- [[alpha-stale]] — superseded by [[alpha-decisions]]
