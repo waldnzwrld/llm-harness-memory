@@ -47,10 +47,11 @@ page misc "Misc" \
   '[{"text":"type:: moc"},{"text":"parent:: [[index]]"},{"text":"## Children"},{"text":"[[pinned-note]] — pinned"},{"text":"[[big-leaf]] — oversized"}]' 30
 
 # ---- leaves ---------------------------------------------------------------------
-# alpha-notes references alpha-stale INLINE (mid-sentence) so its scrub path is UPDATE,
-# and proj-alpha's TOC bullet leads with the ref so ITS scrub path is DELETE.
+# alpha-notes references alpha-stale three ways so every scrub path is exercised: INLINE
+# (mid-sentence -> UPDATE), and LEADING a prose sentence (-> UPDATE, kept de-linked, NOT a
+# pointer); proj-alpha's TOC bullet leads with the ref + an em-dash hook (-> DELETE).
 page alpha-notes "Alpha notes" \
-  '[{"text":"type:: knowledge"},{"text":"parent:: [[proj-alpha]]"},{"text":"## Notes"},{"text":"first durable fact about alpha"},{"text":"second durable fact about alpha"},{"text":"a cross-reference to [[alpha-stale]] which may age out"},{"text":"related work lives in [[alpha-decisions]]"}]' 30
+  '[{"text":"type:: knowledge"},{"text":"parent:: [[proj-alpha]]"},{"text":"## Notes"},{"text":"first durable fact about alpha"},{"text":"second durable fact about alpha"},{"text":"a cross-reference to [[alpha-stale]] which may age out"},{"text":"related work lives in [[alpha-decisions]]"},{"text":"[[alpha-stale]] was the old approach, now dropped"}]' 30
 
 page alpha-decisions "Alpha decisions" \
   '[{"text":"type:: knowledge"},{"text":"parent:: [[proj-alpha]]"},{"text":"## Decisions"},{"text":"decided to use approach X because Y"},{"text":"rejected approach Z"}]' 30

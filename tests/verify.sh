@@ -104,6 +104,8 @@ check "TOC ref scrubbed (proj-alpha)" "$(noref "$W" proj-alpha alpha-stale)" "ye
 check "inline ref scrubbed (alpha-notes)" "$(noref "$W" alpha-notes alpha-stale)" "yes"
 check "inline ref unlinked to plain text" "$(hastext "$W" alpha-notes 'a cross-reference to alpha-stale which may age out')" "yes"
 check "alpha-notes still present" "$(here "$W" alpha-notes)" "yes"
+check "TOC pointer bullet deleted (not left as stale text)" "$(hastext "$W" proj-alpha 'alpha-stale — a note that will age out')" "no"
+check "prose leading with a dead link is kept, de-linked" "$(hastext "$W" alpha-notes 'alpha-stale was the old approach, now dropped')" "yes"
 
 echo "[4] moc cascade (moc=0 -> whole subtree gone, rest survives)"
 W="$(setup s4)"

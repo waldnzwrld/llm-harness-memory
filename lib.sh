@@ -23,7 +23,7 @@ strip_memory_section() {
     echo "• $(basename "$file") -> not found or python3 missing; skipped section removal ($file)"
     return
   fi
-  MEMFILE="$file" python3 - <<'PY'
+  MEMFILE="$file" TEMPLATE="${MEMORY_TEMPLATE_SRC:-${SRC:-}/MEMORY_TEMPLATE.md}" python3 - <<'PY'
 import os, re
 
 path = os.environ['MEMFILE']
@@ -51,9 +51,20 @@ remaining = ''.join(lines[:start]) + ''.join(lines[end:])
 remaining = re.sub(r'\n{3,}', '\n\n', remaining).rstrip()
 stripped = remaining.strip()
 
-# If the file was created wholesale from the installer template (its H1 intro is
-# all that's left) or nothing meaningful remains, remove the file outright.
-if stripped == '' or stripped.startswith('# memory — persistent-memory system'):
+# Delete the file only if NOTHING but installer content remains: either empty, or EXACTLY
+# the template's intro (everything before "## Persistent memory"). A user who added their own
+# text to an installer-created file still STARTS WITH that intro but is not equal to it, so an
+# equality test — not startswith — keeps their content.
+tmpl_intro = ''
+try:
+    with open(os.environ.get('TEMPLATE', '')) as tf:
+        tlines = tf.read().splitlines(keepends=True)
+    tend = next((k for k, tl in enumerate(tlines)
+                 if re.match(r'^##\s+Persistent memory\s*$', tl.rstrip('\n'))), len(tlines))
+    tmpl_intro = ''.join(tlines[:tend]).strip()
+except OSError:
+    pass
+if stripped == '' or (tmpl_intro and stripped == tmpl_intro):
     os.remove(path)
     print("✔ %s -> only installer-added memory content remained; file removed (%s)" % (label, path))
 else:

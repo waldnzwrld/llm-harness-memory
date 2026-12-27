@@ -1208,13 +1208,15 @@ def _bump_blocks(sfrec: dict, slug: str, block_ids, amount: int, today: str):
 _REF_PAT_CACHE: dict = {}
 
 
-def _unlink_ref(text: str, target: str) -> str:
+def _unlink_ref(text: str, target: str, drop: bool = False) -> str:
     """`[[target]]`, `[[target#sec]]`, `[[target|alias]]` → plain text (the alias, else the
     slug), so the surrounding prose still reads once the target page is gone."""
     pat = _REF_PAT_CACHE.get(target)
     if pat is None:
         pat = re.compile(r"\[\[" + re.escape(target) + r"(?:#[^\]|]*)?(?:\|([^\]]*))?\]\]")
         _REF_PAT_CACHE[target] = pat
+    if drop:
+        return pat.sub("", text)
     return pat.sub(lambda m: (m.group(1) or "").strip() or target, text)
 
 
@@ -1236,14 +1238,20 @@ def _evict_block(outl, ws, bid):
 
 
 def _scrub_ref_block(outl, ws, block, dead):
-    """Unlink [[dead…]] refs in one surviving block. A pointer entry (led with a link and
-    links nothing once the dead ones are gone, e.g. a TOC bullet) is deleted; any other
-    block keeps its prose with each dead link replaced by its plain text."""
+    """Scrub [[dead…]] refs from one surviving block. A POINTER entry is deleted; PROSE is kept
+    with each dead link replaced by its plain text. A block is a pointer iff, after dropping the
+    dead link(s), nothing but separators remains (a bare `[[x]]`), OR it LEADS with a dead link
+    followed by a hook separator (—/–) — the canonical TOC `[[x]] — hook` form, meaningless once
+    x is gone. Anything else ("[[old]] was dropped …", "see [[old]] for …") is prose and kept."""
     text = block["text"]
     new = text
+    bare = text
     for d in dead:
-        new = _unlink_ref(new, d)
-    if text.lstrip().startswith("[[") and "[[" not in new:
+        new = _unlink_ref(new, d)               # prose form: link -> alias/slug text
+        bare = _unlink_ref(bare, d, drop=True)  # pointer test: link removed entirely
+    alt = "|".join(re.escape(d) for d in dead)
+    toc_pointer = re.match(r"^\s*\[\[(?:" + alt + r")(?:#[^\]|]*)?(?:\|[^\]]*)?\]\]\s*[—–]", text)
+    if not re.sub(r"[\W_]+", "", bare) or toc_pointer:   # bare pointer, or `[[x]] — hook` TOC entry
         _evict_block(outl, ws, block["id"])
     else:
         _outl_run(outl, ws, ["block", "update", block["id"], "--text", new])
@@ -1411,6 +1419,11 @@ def cmd_touch(ws: str, slugs, today: str, bump: int, as_json: bool):
     touched, skipped = [], []
     credits = []  # (slug, content block ids) — applied in one locked ledger update below
     bumped: set = set()
+    # Index the hierarchy FIRST so a just-created leaf's parent:: edge is present before the
+    # ancestor walk below: write-through (memory-dump/-consolidate) creates a leaf then runs
+    # `memory-index touch`, and the chain is only warmed if that edge is indexed. (The index's
+    # frecency column, read only by `doctor`, catches up on the next refresh.)
+    cmd_refresh(ws, None, quiet=True)
     con = _open_current(ws)
     parent_of, _children = _part_of_maps(con)
     con.close()
@@ -1438,8 +1451,6 @@ def cmd_touch(ws: str, slugs, today: str, bump: int, as_json: bool):
         with _sfrec_locked(ws) as sfrec:
             for slug, ids in credits:
                 _bump_blocks(sfrec, slug, ids, SECTION_PAGEGET_BUMP, today)
-    if touched:
-        cmd_refresh(ws, None, quiet=True)  # reflect the bumped frontmatter in the index
     result = {"date": today, "bump": bump, "touched": touched, "skipped": skipped}
     if as_json:
         print(json.dumps(result))

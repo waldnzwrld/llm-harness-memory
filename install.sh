@@ -247,6 +247,10 @@ for f in memory-index memory-consolidate memory-dump; do
   chmod 755 "$BIN_DIR/$f"
   echo "✔ $f -> $BIN_DIR/$f"
 done
+# memory-lock.sh: lock helpers sourced by memory-hook/-consolidate/-dump (beside them here).
+cp "$SRC/memory-lock.sh" "$BIN_DIR/memory-lock.sh"
+chmod 644 "$BIN_DIR/memory-lock.sh"
+echo "✔ memory-lock.sh -> $BIN_DIR/memory-lock.sh"
 
 # ---- 2b. journal template: the page outl copies into each new daily journal ----
 # Kept to the sections AGENTS.md defines (templates-journal.md), through the outl CLI so the

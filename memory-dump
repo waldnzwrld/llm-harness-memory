@@ -22,40 +22,18 @@
 set -u
 
 AGENT="${MEMORY_AGENT_BIN:-$(dirname "${BASH_SOURCE[0]}")/memory-agent}"
+MEMIDX="${MEMORY_INDEX_BIN:-$HOME/.local/bin/memory-index}"
 HARNESS="${MEMORY_HARNESS:-claude}"
 WS="${MEMORY_WS:-$HOME/.llm-harness-memory}"   # override targets an isolated workspace (tests)
 LOCKDIR="$WS/.dump.lock.d"
 QUEUE="$WS/.dump-queue"
 LOG="$WS/.dump.log"
 MIN_LINES="${MEMORY_DUMP_MIN_LINES:-8}"   # skip trivial sessions
+MAX_DUMP_ATTEMPTS="${MEMORY_DUMP_MAX_ATTEMPTS:-3}"   # retry a failing transcript across this many sessions, then drop it
 TRANSCRIPT="${MEMORY_DUMP_TRANSCRIPT:-${1:-}}"
 
-# ---- single-instance lock: an atomic mkdir dir holding its holder's PID (macOS has no flock).
-# The lock is stale only once that process is gone, so a long run is never taken over. A
-# PID-less lock (mid-acquire, or left by an older version) counts as live until 60 min old.
-lock_live() {
-  local pid
-  pid="$(cat "$1/pid" 2>/dev/null)"
-  case "$pid" in
-    ''|*[!0-9]*) [ -d "$1" ] && [ -z "$(find "$1" -maxdepth 0 -mmin +60 2>/dev/null)" ] ;;
-    *) kill -0 "$pid" 2>/dev/null ;;
-  esac
-}
-# lock_take <dir>: 0 if acquired (recording $$). A stale lock is cleared under a short-lived
-# takeover mutex, so two contenders can never both clear it and both acquire.
-lock_take() {
-  if ! mkdir "$1" 2>/dev/null; then
-    lock_live "$1" && return 1
-    [ -n "$(find "$1.takeover" -maxdepth 0 -mmin +1 2>/dev/null)" ] && rm -rf "$1.takeover"
-    mkdir "$1.takeover" 2>/dev/null || return 1
-    if lock_live "$1" || { rm -rf "$1"; ! mkdir "$1" 2>/dev/null; }; then
-      rmdir "$1.takeover" 2>/dev/null
-      return 1
-    fi
-    rmdir "$1.takeover" 2>/dev/null
-  fi
-  printf '%s' "$$" > "$1/pid"
-}
+# ---- single-instance lock helpers, shared (installed beside this script in ~/.local/bin).
+. "$(dirname "${BASH_SOURCE[0]}")/memory-lock.sh"
 
 # Never recurse: the spawned agent's SessionEnd must not refire this. The hook guards this too.
 [ -n "${MEMORY_DUMP_ACTIVE:-}" ] && exit 0
@@ -90,7 +68,7 @@ Rules:
   3. Append each new fact as a CHILD BULLET under the matching ## section that already exists in today's journal. The journal template lays the sections down (normally ## Focus / ## Key Decisions / ## Discoveries / ## Action Items / ## Session Notes); use the sections today's journal actually has and never add one. To append: from the outline you read in step 1, take the block id of the matching ## Section, then call outl_block_append with parent = that block id and text = just the bullet, with NO '## ' header inside the text. Do NOT use outl_daily_append for section content — it appends a FLAT top-level block and cannot nest, so it produces duplicate '## Focus'/'## Discoveries' headers and unsectioned bullets. NEVER emit a '## Section' header that already exists. Link each bullet outward to the [[project-...]] or [[topic]] it concerns. Be concise — one bullet per fact.
   4. Do NOT duplicate anything already in today's journal — compare against what you read in step 1 and add only what is missing. Skip any item already marked #in-deep (it is already in deep memory).
   5. TIER each durable fact and act accordingly:
-     - IMPACTFUL — a fact that (a) makes a current knowledge page inaccurate or incomplete, (b) reverses or supersedes a prior durable decision, or (c) introduces a new architectural component, cross-project relationship, or durable user fact — must be WRITTEN THROUGH to deep memory now, not left in the journal. Procedure: descend from the injected index / TOC to the target knowledge leaf (outl_page_get it; create a new leaf under the right TOC, splitting a crowded one, only if none fits); MERGE the distilled fact by editing or appending to that leaf — synthesise, do not paste, and never duplicate a point it already states; refresh its properties (updated to today; summary if it changed; ensure parent, project, and back-links; frecency +5 capped at 60, or seed 30 for a new leaf; seen to today); if a new leaf or TOC, add its one-line [[link]] + hook to the parent TOC (and the parent to index if it is a new top-level topic). THEN mark the journal breadcrumb for that fact with a trailing  #in-deep [[target-leaf]]  so condensation verifies rather than re-merges it.
+     - IMPACTFUL — a fact that (a) makes a current knowledge page inaccurate or incomplete, (b) reverses or supersedes a prior durable decision, or (c) introduces a new architectural component, cross-project relationship, or durable user fact — must be WRITTEN THROUGH to deep memory now, not left in the journal. Procedure: descend from the injected index / TOC to the target knowledge leaf (outl_page_get it; create a new leaf under the right TOC, splitting a crowded one, only if none fits); MERGE the distilled fact by editing or appending to that leaf — synthesise, do not paste, and never duplicate a point it already states; refresh its properties (updated to today; summary if it changed; ensure parent, project, and back-links). THEN credit the use AND warm its whole TOC path (so it is not later evicted from under a cold parent) by running this shell command exactly: $MEMIDX -w $WS touch <leaf-slug> — it bumps the leaf +5 and every ancestor TOC up the parent:: chain. NEVER set frecency::/seen:: by hand: a plain prop set warms only the leaf and lets its TOC starve and be evicted with it. For a brand-new leaf, create it with its other props first, then run that same touch to establish and credit its frecency. If a new leaf or TOC, add its one-line [[link]] + hook to the parent TOC (and the parent to index if it is a new top-level topic). THEN mark the journal breadcrumb for that fact with a trailing  #in-deep [[target-leaf]]  so condensation verifies rather than re-merges it.
      - EPHEMERAL — transient git/branch/working-tree state, currently-doing status, session-local notes — goes in the journal ONLY. Never write it to a leaf.
      - Everything else — journal only; condensation promotes or drops it later.
   6. EDIT-MERGE, NEVER CLOBBER. Always read a page (outl_page_get) before you write to it, and ADD to it. NEVER delete, rewrite, or reword an existing journal entry or existing leaf content. Whenever you change a page body, bump its updated to today. (An autonomous agent that pastes instead of merging duplicates pages — do not.)
@@ -98,21 +76,36 @@ Rules:
   8. Do NOT touch code, git, or anything outside the memory graph."
 
   # Scope the journaler's outl MCP to THIS workspace (not whatever ambient config serves).
-  MEMORY_DUMP_ACTIVE=1 "$AGENT" --ws "$WS" "$prompt" >>"$LOG" 2>&1 || true
+  MEMORY_DUMP_ACTIVE=1 "$AGENT" --ws "$WS" "$prompt" >>"$LOG" 2>&1
 }
 
-# Drain the queue under the single-instance lock. After releasing, re-check: a session that
-# queued after the last pass saw the lock held and left its job to us.
-while :; do
-  lock_take "$LOCKDIR" || exit 0
-  trap 'rm -rf "$LOCKDIR"' EXIT
+# Drain the queue under the single-instance lock. Each job file holds the transcript path
+# (line 1) and a failure count (line 2). A job is removed only after the agent EXITS 0; a
+# failed run bumps the count and leaves the job for a later session to retry, up to
+# MAX_DUMP_ATTEMPTS (then dropped, so one unprocessable transcript can't wedge the queue).
+# A job that fails this run is skipped for the rest of the run, so failures never busy-loop;
+# re-passing only catches a job another session queued while we held the lock.
+lock_take "$LOCKDIR" || exit 0
+trap 'rm -rf "$LOCKDIR"' EXIT
+failed=" "
+done_pass=0
+while [ "$done_pass" = 0 ]; do
+  done_pass=1
   for job in "$QUEUE"/*; do
     [ -f "$job" ] || continue
-    t="$(cat "$job" 2>/dev/null)"
-    rm -f "$job"
-    [ -n "$t" ] && [ -f "$t" ] && dump_one "$t"
+    b="${job##*/}"
+    case "$failed" in *" $b "*) continue ;; esac
+    done_pass=0                                   # an un-failed job exists; loop again for stragglers
+    t="$(sed -n 1p "$job" 2>/dev/null)"
+    a="$(sed -n 2p "$job" 2>/dev/null)"; case "$a" in ''|*[!0-9]*) a=0 ;; esac
+    if [ -z "$t" ] || [ ! -f "$t" ]; then rm -f "$job"; continue; fi
+    if dump_one "$t"; then
+      rm -f "$job"
+    elif [ "$((a + 1))" -ge "$MAX_DUMP_ATTEMPTS" ]; then
+      rm -f "$job"                                # give up after repeated failures
+    else
+      printf '%s\n%s\n' "$t" "$((a + 1))" > "$job"   # retry on a later session
+      failed="$failed$b "
+    fi
   done
-  rm -rf "$LOCKDIR"
-  trap - EXIT
-  [ -n "$(ls -A "$QUEUE" 2>/dev/null)" ] || exit 0
 done

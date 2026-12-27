@@ -189,7 +189,7 @@ still=""
 if [ -n "$still" ]; then
   echo "• binaries kept in $BIN_DIR — still wired for:${still}"
 else
-  for f in memory-hook memory-index memory-consolidate memory-dump memory-agent; do
+  for f in memory-hook memory-index memory-consolidate memory-dump memory-agent memory-lock.sh; do
     remove_file "$BIN_DIR/$f"
   done
 fi

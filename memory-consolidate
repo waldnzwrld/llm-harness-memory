@@ -25,32 +25,8 @@ LOCKDIR="$WS/.consolidate.lock.d"
 LOG="$WS/.consolidate.log"
 TODAY="$(date +%F)"
 
-# ---- single-instance lock: an atomic mkdir dir holding its holder's PID (macOS has no flock).
-# The lock is stale only once that process is gone, so a long run is never taken over. A
-# PID-less lock (mid-acquire, or left by an older version) counts as live until 60 min old.
-lock_live() {
-  local pid
-  pid="$(cat "$1/pid" 2>/dev/null)"
-  case "$pid" in
-    ''|*[!0-9]*) [ -d "$1" ] && [ -z "$(find "$1" -maxdepth 0 -mmin +60 2>/dev/null)" ] ;;
-    *) kill -0 "$pid" 2>/dev/null ;;
-  esac
-}
-# lock_take <dir>: 0 if acquired (recording $$). A stale lock is cleared under a short-lived
-# takeover mutex, so two contenders can never both clear it and both acquire.
-lock_take() {
-  if ! mkdir "$1" 2>/dev/null; then
-    lock_live "$1" && return 1
-    [ -n "$(find "$1.takeover" -maxdepth 0 -mmin +1 2>/dev/null)" ] && rm -rf "$1.takeover"
-    mkdir "$1.takeover" 2>/dev/null || return 1
-    if lock_live "$1" || { rm -rf "$1"; ! mkdir "$1" 2>/dev/null; }; then
-      rmdir "$1.takeover" 2>/dev/null
-      return 1
-    fi
-    rmdir "$1.takeover" 2>/dev/null
-  fi
-  printf '%s' "$$" > "$1/pid"
-}
+# ---- single-instance lock helpers, shared (installed beside this script in ~/.local/bin).
+. "$(dirname "${BASH_SOURCE[0]}")/memory-lock.sh"
 
 # Never recurse: the spawned agent's own session must not relaunch us. The hook guards this too.
 [ -n "${MEMORY_CONSOLIDATE_ACTIVE:-}" ] && exit 0
@@ -99,14 +75,14 @@ fi
 tasks=""
 [ -n "$pend" ] && tasks="${tasks}
 JOURNALS — distill these aged journals (older than the 5 most recent, not yet consolidated): $pend
-  Follow the Condensation section of AGENTS.md exactly. For EACH date: (1) outl_daily_get and read it; (2) cluster items by the [[page]]/topic they concern — an item already marked #in-deep [[leaf]] was written through when authored, so do NOT re-merge it, just verify the leaf still carries it and list that leaf in the date's distilled-into evidence; (3) tier every remaining cluster: DROP ephemeral git/branch/working-tree/status/session-local notes outright, promote-or-drop borderline items DELIBERATELY, and for each lasting cluster (cross-repo relationships, plan state, decisions+why, gotchas, durable user facts — but not what the repo/git/CLAUDE.md/AGENTS.md already holds) descend to the right knowledge leaf (create a leaf or split a crowded TOC as needed) and merge the DISTILLED points (synthesise, never paste, never duplicate a point already there); refresh updated::/summary::, ensure project::/parent:: and back-links, touch frecency (new leaf seeds frecency:: 30; a merge is +5 capped 60) and set seen:: $TODAY; (4) add any new leaf/TOC's one-line [[link]]+hook to its parent TOC (and to index for a new top-level topic); (5) as the LAST actions for that date, record evidence then mark done: outl_page_prop_set <date> distilled-into=\"[[a]] [[b]]\" (every leaf merged into; =none if nothing durable), then outl_page_prop_set <date> consolidated=$TODAY. Do NOT delete journals — reaping is automatic once consolidated:: is set. Finally refresh index: bump updated:: and trim Recent journals to the retention window."
+  Follow the Condensation section of AGENTS.md exactly. For EACH date: (1) outl_daily_get and read it; (2) cluster items by the [[page]]/topic they concern — an item already marked #in-deep [[leaf]] was written through when authored, so do NOT re-merge it, just verify the leaf still carries it and list that leaf in the date's distilled-into evidence; (3) tier every remaining cluster: DROP ephemeral git/branch/working-tree/status/session-local notes outright, promote-or-drop borderline items DELIBERATELY, and for each lasting cluster (cross-repo relationships, plan state, decisions+why, gotchas, durable user facts — but not what the repo/git/CLAUDE.md/AGENTS.md already holds) descend to the right knowledge leaf (create a leaf or split a crowded TOC as needed) and merge the DISTILLED points (synthesise, never paste, never duplicate a point already there); refresh updated::/summary::, ensure project::/parent:: and back-links, then credit the leaf by running the shell command  $MEMIDX -w $WS touch <leaf-slug>  (it bumps the leaf +5 AND warms every ancestor TOC up the parent:: chain; NEVER hand-set frecency::/seen::, which warms only the leaf and lets its TOC starve and be evicted with it); (4) add any new leaf/TOC's one-line [[link]]+hook to its parent TOC (and to index for a new top-level topic); (5) as the LAST actions for that date, record evidence then mark done: outl_page_prop_set <date> distilled-into=\"[[a]] [[b]]\" (every leaf merged into; =none if nothing durable), then outl_page_prop_set <date> consolidated=$TODAY. Do NOT delete journals — reaping is automatic once consolidated:: is set. Finally refresh index: bump updated:: and trim Recent journals to the retention window."
 [ -n "$split_slugs" ] && tasks="${tasks}
 PAGES TO SPLIT (any page — a content leaf OR a TOC/hub — whose body now costs more than the load budget to read): $split_slugs
   For EACH, follow the 'Split on growth' rule in AGENTS.md, so that NO page stays oversized and the graph is still navigable in a few hops:
-   - A content LEAF (type:: knowledge): carve its sections into child leaf documents named <slug>-<section>, move the DETAIL down into those children, and leave in the (now type:: moc) parent one concise one-line [[link]]+hook per child. Give each child full leaf frontmatter (type:: knowledge, project::, parent:: [[the new toc]], updated:: $TODAY, summary::, frecency:: 30, seen:: $TODAY).
-   - A HUB (type:: moc) that has grown too big: group its child entries into a few coherent sub-topics, create a sub-TOC (type:: moc, named <slug>-<group>) for each group, move those entries' [[link]]s+hooks down into the matching sub-TOC, and leave in the parent one [[link]]+hook per sub-TOC. The parent stays a thin index OF sub-TOCs; set parent:: on each new sub-TOC and keep every back-link intact.
+   - A content LEAF (type:: knowledge): carve its sections into child leaf documents named <slug>-<section>, move the DETAIL down into those children, and leave in the (now type:: moc) parent one concise one-line [[link]]+hook per child. Give each child full leaf frontmatter (type:: knowledge, project::, parent:: [[the new toc]], updated:: $TODAY, summary::), then run  $MEMIDX -w $WS touch <child-slug>  for each child to establish and credit its frecency and warm the new TOC (never hand-set frecency::/seen::).
+   - A HUB (type:: moc) that has grown too big: group its child entries into a few coherent sub-topics, create a sub-TOC (type:: moc, named <slug>-<group>) for each group, move those entries' [[link]]s+hooks down into the matching sub-TOC, and leave in the parent one [[link]]+hook per sub-TOC. The parent stays a thin index OF sub-TOCs; set parent:: on each new sub-TOC and keep every back-link intact. Then run  $MEMIDX -w $WS touch <sub-toc-slug>  for each new sub-TOC to establish and credit its frecency (never hand-set frecency::/seen::).
   Either way: preserve every fact and every crosslink (no dangling links, no orphans), and re-point the page's own parent-TOC entry if its role changed. If a page genuinely has no clean split seam, LEAVE it and say so."
-prompt="You are running headless as the memory-system compaction agent. Do ONLY the tasks below, then stop — ignore everything else. Work entirely within the outl memory graph at ~/.llm-harness-memory; do NOT touch code, git, or anything outside it. Read the named sections of ~/.llm-harness-memory/AGENTS.md and follow them exactly. Do NOT prune, delete, or bump the frecency of any page or section — decay and eviction are handled mechanically elsewhere; touching them here would corrupt the retention signal.
+prompt="You are running headless as the memory-system compaction agent. Do ONLY the tasks below, then stop — ignore everything else. Work ONLY within the outl memory graph at ~/.llm-harness-memory (and the memory-index CLI used below to credit frecency); do NOT touch code, git, or anything else. Read the named sections of ~/.llm-harness-memory/AGENTS.md and follow them exactly. Do NOT prune, delete, or decay any page, and do NOT hand-edit frecency::/seen:: — decay and eviction are mechanical and live elsewhere. The ONE frecency action you DO take is crediting a genuine merge or new page via the  memory-index touch  command shown in the tasks (it walks the parent chain); never credit a page you did not actually write to.
 $tasks
 
 Priorities, in order: (1) never lose a durable fact while distilling; (2) keep the graph navigable — every page reachable from its parent TOC by a one-hop [[link]], no dangling links, no orphans; (3) keep every page small. Work silently."

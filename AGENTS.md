@@ -300,9 +300,13 @@ and **condensation** for everything else. Tier every durable fact as you write i
    TOC — if none fits). Merge the **distilled** fact; synthesize, never paste, and never
    duplicate a point the leaf already states.
 3. Refresh the leaf: `updated:: <today>`; `summary::` if it changed; ensure `parent::`,
-   `project::`, and back-links; bump `frecency` +5 (cap 60), or seed `frecency:: 30` for a new
-   leaf; set `seen:: <today>`. A new leaf/TOC also needs its one-line `[[link]]` + hook added
-   to the parent TOC (and the parent to `index` if it is a new top-level topic).
+   `project::`, and back-links. Then **credit the use by running `memory-index touch <leaf>`**
+   — it bumps the leaf **+5** (cap 60) AND warms every ancestor TOC up the `parent::` chain, so
+   a written-through leaf is never later evicted from under a cold parent. NEVER set
+   `frecency::`/`seen::` by hand: a plain prop set warms only the leaf and lets its TOC starve.
+   For a new leaf, create its other props first, then run the same `touch` to seed and credit
+   it. A new leaf/TOC also needs its one-line `[[link]]` + hook added to the parent TOC (and
+   the parent to `index` if it is a new top-level topic).
 4. **Mark the journal breadcrumb `#in-deep [[target-leaf]]`.** This tells condensation the
    item is already in deep memory (so it is verified, not re-merged — see *Condensation*) and
    doubles as the routing link.
@@ -371,9 +375,11 @@ When you see the `⚠ CONSOLIDATION REQUIRED` directive, for each pending journa
    synthesize, don't copy verbatim, and never duplicate a point the leaf already states
    (semantic dedup, on top of the `#in-deep` skip above). Set/refresh `updated::` and
    `summary::`; ensure `project:: [[...]]`,
-   `parent:: [[<toc>]]`, and back-links are present. Touch its frecency (a new leaf seeds
-   `frecency:: 30`; merging into an existing one is a use → `+5`, cap 60); set
-   `seen:: <today>`.
+   `parent:: [[<toc>]]`, and back-links are present. Credit the use by running
+   `memory-index touch <leaf>` (it bumps the leaf and warms every ancestor TOC up the
+   `parent::` chain — a by-hand `frecency::`/`seen::` set warms only the leaf and lets its TOC
+   starve and be evicted with it); for a new leaf, create its other props first, then run the
+   same `touch` to seed and credit it.
 4. If you created a new leaf or TOC, add its one-line `[[link]]` + hook to the parent TOC
    (and the parent to `index` if it's a new top-level project/topic).
 5. **Record evidence, then mark done — as the LAST actions, and never delete by hand.**
@@ -427,10 +433,13 @@ fetch, any page type, and safe to run by hand (`memory-index touch <slug>`). One
   push-retrieval hook) resolves to an exact `slug › heading` and bumps just the matched lines
   **+1**.
 
-Because the fetch hook already credits reads, do **not** hand-bump on top of a fetch. Still
-bump by hand for a use that is *not* a fetch — e.g. merging into a leaf during condensation —
-via `outl page prop set` or `memory-index touch`. Optionally order a TOC's link list by
-`frecency` (high → low) so the most-used pathways surface first.
+Because the fetch hook already credits ordinary reads, do **not** hand-bump after a plain read.
+A write-through MERGE, though, is a stronger use than a read: credit it with `memory-index touch
+<slug>` even if you fetched the leaf to merge — the small extra count (capped at 60) is
+deliberate, and the explicit `touch` is REQUIRED in the headless journaler/condenser, whose
+fetches do not credit at all. It (unlike a by-hand `outl page prop set`) also walks the
+`parent::` chain so the TOC is credited too; never hand-set `frecency::`/`seen::`. Optionally
+order a TOC's link list by `frecency` (high → low) so the most-used pathways surface first.
 
 **Decay & eviction — silent and mechanical, no longer yours to review.** On the first session
 of a new day the SessionStart hook runs `memory-index maintain`, which decays every page (leaf
